@@ -172,5 +172,118 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: oklch(0.88 0.055 278);
+    color: oklch(0.28 0.08 278);
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  label {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.learning-shell {
+  background-image:
+    radial-gradient(circle at 82% 0%, oklch(0.96 0.035 278 / 0.55), transparent 22rem),
+    linear-gradient(180deg, oklch(0.99 0.004 265), var(--background));
+}
+
+.learning-sidebar {
+  box-shadow: 12px 0 40px -36px oklch(0.28 0.05 267 / 0.55);
+}
+
+.learning-header {
+  box-shadow: 0 8px 30px -30px oklch(0.28 0.05 267 / 0.8);
+}
+
+.learning-shell [class*="rounded-2xl"][class*="border"] {
+  box-shadow:
+    0 1px 2px oklch(0.28 0.05 267 / 0.025),
+    0 14px 36px -30px oklch(0.28 0.05 267 / 0.42);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.learning-shell button,
+.learning-shell input,
+.learning-shell select,
+.learning-shell textarea,
+.learning-shell label {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.learning-metric-card:hover,
+.learning-shell [class*="rounded-2xl"][class*="border"]:hover {
+  border-color: oklch(0.82 0.035 278);
+}
+
+.learning-metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px -28px oklch(0.28 0.05 267 / 0.5);
+}
+
+.learning-shell input:focus,
+.learning-shell select:focus,
+.learning-shell textarea:focus {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px oklch(0.58 0.11 278 / 0.12);
+}
+
+.learning-shell button:active {
+  transform: translateY(1px);
+}
+
+.learning-shell aside nav button:hover {
+  transform: translateX(2px);
+}
+
+.learning-shell [role="alert"] {
+  border-radius: 0.625rem;
+  background: oklch(0.96 0.025 25);
+  padding: 0.625rem 0.75rem;
+}
+
+.learning-shell [role="status"] {
+  border-radius: 0.625rem;
+  background: var(--status-green-soft);
+  padding: 0.625rem 0.75rem;
+}
+
+@media (max-width: 639px) {
+  .learning-shell {
+    background-image: none;
+  }
+
+  .learning-shell main {
+    padding-bottom: 3.5rem;
+  }
+
+  .learning-shell [class*="rounded-2xl"][class*="border"] {
+    box-shadow: 0 8px 24px -22px oklch(0.28 0.05 267 / 0.42);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learning-shell *,
+  .learning-shell *::before,
+  .learning-shell *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
